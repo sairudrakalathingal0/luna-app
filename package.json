@@ -1,0 +1,15 @@
+{
+  "name": "luna-app",
+  "version": "1.0.0",
+  "description": "Luna - AI Mental Health Wellness App for Women (MERN Stack)",
+  "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "demo": "concurrently -k \"cd backend && npm run demo\" \"cd frontend && npm start\"",
+    "dev": "concurrently -k \"cd backend && npm run dev\" \"cd frontend && npm start\"",
+    "test": "cd backend && npm test && npm run eval"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "private": true
+}
