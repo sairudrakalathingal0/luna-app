@@ -6,7 +6,7 @@ Luna combines a private journal, mood check-ins, cycle tracking and an AI chat. 
 
 Built with React, Node.js, Express, MongoDB and Google Gemini.
 
-> Luna is a team project and a prototype, not a medical product. It does not diagnose or treat anything.
+> Luna is a solo project and a prototype, not a medical product. It does not diagnose or treat anything.
 
 ## Try it
 
@@ -47,7 +47,7 @@ flowchart LR
 - **It has its own test set.** `npm run eval` in `backend` checks 38 hand-written messages. It catches 20 of the 22 crisis messages and wrongly flags none of the 16 everyday ones. The two misses are listed in the output as known gaps.
 - **Cycle context is honest.** The AI sees a cycle phase only if the user logged one in the last 3 days. Luna never guesses it.
 
-The phrases and the test set were written together, so those numbers show the code does what we intended. They don't show how it performs with real people. That would need clinicians and real-world review.
+The phrases and the test set were written together, so those numbers show the code works as intended. They don't show how it performs with real people. That would need clinicians and real-world review.
 
 ## Growth page
 
