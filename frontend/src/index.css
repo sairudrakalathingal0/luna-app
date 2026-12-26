@@ -1,0 +1,157 @@
+/* src/index.css */
+/* Concepts: CSS custom properties, Tailwind CSS, custom color palette */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   CSS CUSTOM PROPERTIES (Variables)
+   =========================== */
+:root {
+  /* Luna color palette */
+  --luna-50: #f5f0ff;
+  --luna-100: #ede5ff;
+  --luna-200: #d8c9ff;
+  --luna-300: #b99eff;
+  --luna-400: #9468ff;
+  --luna-500: #7c3aed;
+  --luna-600: #6d28d9;
+  --luna-700: #5b21b6;
+  --luna-800: #4c1d95;
+  --luna-900: #2e1065;
+
+  /* Blush/rose accent */
+  --blush-50: #fff0f5;
+  --blush-100: #ffe0eb;
+  --blush-200: #ffc2d4;
+  --blush-300: #ff91ae;
+  --blush-400: #ff6b9d;
+  --blush-500: #f43f87;
+}
+
+/* ===========================
+   BASE STYLES
+   =========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'DM Sans', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #faf9ff;
+  color: #1a1230;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display font for headings */
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f0ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #b99eff;
+  border-radius: 3px;
+}
+
+/* ===========================
+   TAILWIND CUSTOM COLOR CLASSES
+   These extend the default Tailwind palette
+   =========================== */
+@layer utilities {
+  /* Luna purple shades */
+  .bg-luna-50  { background-color: var(--luna-50); }
+  .bg-luna-100 { background-color: var(--luna-100); }
+  .bg-luna-200 { background-color: var(--luna-200); }
+  .bg-luna-300 { background-color: var(--luna-300); }
+  .bg-luna-400 { background-color: var(--luna-400); }
+  .bg-luna-500 { background-color: var(--luna-500); }
+  .bg-luna-600 { background-color: var(--luna-600); }
+  .bg-luna-700 { background-color: var(--luna-700); }
+  .bg-luna-900 { background-color: var(--luna-900); }
+
+  .text-luna-50  { color: var(--luna-50); }
+  .text-luna-100 { color: var(--luna-100); }
+  .text-luna-200 { color: var(--luna-200); }
+  .text-luna-300 { color: var(--luna-300); }
+  .text-luna-400 { color: var(--luna-400); }
+  .text-luna-500 { color: var(--luna-500); }
+  .text-luna-600 { color: var(--luna-600); }
+  .text-luna-700 { color: var(--luna-700); }
+  .text-luna-900 { color: var(--luna-900); }
+
+  .border-luna-100 { border-color: var(--luna-100); }
+  .border-luna-200 { border-color: var(--luna-200); }
+  .border-luna-300 { border-color: var(--luna-300); }
+  .border-luna-400 { border-color: var(--luna-400); }
+  .border-luna-500 { border-color: var(--luna-500); }
+
+  /* Blush pink shades */
+  .bg-blush-50  { background-color: var(--blush-50); }
+  .bg-blush-100 { background-color: var(--blush-100); }
+  .bg-blush-200 { background-color: var(--blush-200); }
+  .bg-blush-400 { background-color: var(--blush-400); }
+  .bg-blush-500 { background-color: var(--blush-500); }
+
+  .text-blush-400 { color: var(--blush-400); }
+  .text-blush-500 { color: var(--blush-500); }
+  .text-blush-600 { color: #e11d74; }
+
+  .border-blush-200 { border-color: var(--blush-200); }
+  .border-blush-400 { border-color: var(--blush-400); }
+
+  /* Gradient utilities */
+  .from-luna-50  { --tw-gradient-from: var(--luna-50); }
+  .from-luna-100 { --tw-gradient-from: var(--luna-100); }
+  .from-luna-500 { --tw-gradient-from: var(--luna-500); }
+  .to-blush-50   { --tw-gradient-to: var(--blush-50); }
+  .to-blush-100  { --tw-gradient-to: var(--blush-100); }
+  .to-blush-400  { --tw-gradient-to: var(--blush-400); }
+  .via-white     { --tw-gradient-via: #ffffff; }
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Chat message typing animation */
+.typing-dot {
+  animation: bounce 1.4s infinite ease-in-out;
+}
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+}
